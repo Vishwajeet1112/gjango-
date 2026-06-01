@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>My Profolio</title>
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+       <h1>Student List</h1>
+       {% if Students %}
+       <table>
+           <thead>
+               <tr>
+                   <th>Name</th>
+                   <th>Age</th>
+                   <th>Email</th>
+                   <th>City</th>
+               </tr>
+           </thead>
+           <tbody>
+               {% for student in Students %}
+               <tr>
+                   <td>{{ student.name }}</td>
+                   <td>{{ student.age }}</td>
+                   <td>{{ student.email }}</td>
+                   <td>{{ student.city }}</td>
+               </tr>
+               {% endfor %}
+           </tbody>
+       </table>
+       {% else %}
+       <p>No students available.</p>
+       {% endif %}
+        <script src="" async defer></script>
+    </body>
+</html>

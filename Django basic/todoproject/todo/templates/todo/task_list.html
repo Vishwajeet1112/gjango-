@@ -1,0 +1,154 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+
+<style>
+/* Background */
+body {
+    
+    min-height: 100vh;
+}
+
+/* Container */
+.task-container {
+    margin: 40px auto;   /* ✅ fixed */
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(151, 74, 74, 0.2);
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Table */
+.table {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table thead {
+    background: #667eea;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background: #f5f7ff;
+}
+
+/* Status */
+.done {
+    color: green;
+    font-weight: bold;
+}
+
+.pending {
+    color: red;
+}
+
+/* Image */
+.task-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.action-buttons .btn {
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+/* Empty */
+.empty-text {
+    font-weight: bold;
+    color: #888;
+}
+</style>
+
+<div class="task-container">
+    <h2>Task List</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Completed</th>
+                <th>Created At</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td><strong>{{ task.title }}</strong></td>
+                <td>{{ task.description }}</td>
+
+                <!-- Status -->
+                <td>
+                    {% if task.completed %}
+                        <span class="done">✔ Done</span>
+                    {% else %}
+                        <span class="pending">✖ Pending</span>
+                    {% endif %}
+                </td>
+
+                <!-- Date -->
+                <td>{{ task.created_at|date:"Y-m-d H:i" }}</td>
+
+                <!-- ✅ IMAGE FIX -->
+                <td>
+                    {% if task.uploaded_file %}
+                        <img src="{{ task.uploaded_file.url }}" class="task-img">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <!-- ✅ ACTIONS FIX -->
+                <td>
+                    <div class="action-buttons">
+
+                        <form method="post" action="{% url 'todo:toggle_task' task.pk %}">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-outline-primary">
+                                {{ task.completed|yesno:"Undo,Complete" }}
+                            </button>
+                        </form>
+
+                        <a class="btn btn-sm btn-warning"
+                           href="{% url 'todo:edit_task' task.pk %}">
+                            Edit
+                        </a>
+
+                        <a class="btn btn-sm btn-danger"
+                           href="{% url 'todo:delete_task' task.pk %}">
+                            Delete
+                        </a>
+
+                    </div>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="6" class="empty-text">No tasks found 😔</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

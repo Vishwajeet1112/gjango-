@@ -1,0 +1,13 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<header class="navbar">
+   {% comment %} <img src="{% static './image/project1.JPG' %}" alt="Logo" class="logo" width="50" height="50"> {% endcomment %}
+    <img src="{% static 'image/project1.JPG' %}" alt="Logo" class="logo" width="50" height="50">
+    <nav class="nav-links">
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+        <li><a href="{% url 'contact' %}">Contact</a></li>
+    </ul>
+</nav>
+</header>

@@ -1,0 +1,36 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+
+<h2>Add Task</h2>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Title -->
+    <div class="form-group">
+        <label>Title:</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group mt-2">
+        <label>Description:</label>
+        <textarea name="description" class="form-control" required></textarea>
+    </div>
+
+    <!-- ✅ File Upload -->
+    <div class="form-group mt-2">
+        <label>Upload Image:</label>
+        <input type="file" name="uploaded_file" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Add Task</button>
+    <a href="{% url 'todo:task_list' %}" class="btn btn-secondary mt-3">Back</a>
+</form>
+
+{% endblock %}

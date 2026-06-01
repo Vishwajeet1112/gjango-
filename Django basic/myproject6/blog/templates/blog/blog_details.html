@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>#2 template basic </title>
+</head>
+<body>
+    <h1>Blog Filter Page </h1>
+    <p><h2>Author Available: {{ post.author|yesno:"Yes,No,Maybe" }}</h2></p>
+
+    <p><h3>Comments Count: {{ post.comments_count|default:"0" }}</h3></p>
+    <hr>
+
+    <p><b>Created_at: {{ post.created_at|date:"F d, Y" }}</b></p>
+    <p><b>Fromated Date: {{ post.created_at|date:"f D d, m Y" }}</b></p>
+
+    <hr>
+    {%comment%}  Encodewing {%endcomment%}
+    <p><b>Title Encodeing :{{ post.title|urlencode }}</b></p>
+    <p><b>Float Form:{{ 212.456 | floatformat:2 }}</b></p>
+    <hr>
+    {%comment%} Text Filter {%endcomment%}
+
+    <p><b> Title (normal): {{ post.title }}</b></p>
+    <p><b> Upper case: {{ post.title|upper }}</b></p>
+    <p><b> Lower Case: {{ post.title |lower }}</b></p>
+    <p><b> Capfirst: {{ post.title |title | capfirst }}</b></p>
+    <p><b> Title Case: {{ post.title |title }}</b></p>
+
+    <p><b> Truncate Characters: {{ post.title|truncatechars:20 }}</b></p>
+    <p><b> Line Break: {{ post.title|linebreaks }}</b></p>
+
+    <hr>
+
+     {%comment%} Number Add {%endcomment%}
+     <p><b>Original Price: {{ post.price }}</b></p>
+     <p><b>Updated Price(+5): {{ post.price|add:5 }}</b></p>
+     
+
+      {%comment%} Number Divide {%endcomment%}
+
+        {% if post.number|divisibleby:2 %}
+            <p><b> {{ post.number }} is divisible by 2 </b></p>
+        {% else %}
+            <p><b> {{ post.number }} is not divisible by 2 </b></p>
+        {% endif %}
+
+    <hr>
+        {%comment%} List Filter {%endcomment%}
+        <p><b> List: {{ post.tags }}</b></p>
+        <p><b>First List: {{ post.tags|first }}</b></p>
+        <p><b>Last List: {{ post.tags|last }}</b></p>
+        <p><b>Length of List: {{ post.tags|length }}</b></p>
+        <p><b>Join List: {{ post.tags|join:", cyber , web ," }}</b></p>
+        <p><b>Slice List: {{ post.tags|slice:":2" }}</b></p>
+
+    <hr>
+        {%comment%} Date Filter {%endcomment%}
+        <p><b>Formatted Date: {{ post.created_at|date:"F d, Y" }}</b></p>
+       
+</body>
+</html>

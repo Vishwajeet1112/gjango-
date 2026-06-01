@@ -1,0 +1,150 @@
+  youtube:-  https://www.youtube.com/watch?v=iflSRpcyzdI
+
+
+django project creat
+
+python -m venv venv
+venv\Scripts\activate
+pip install django
+
+django-admin startproject myproject11
+cd myproject11
+python manage.py startapp blog
+
+
+
+
+
+
+data base create for the model file to 
+
+When you write something in models.py (like fields: name, email, etc.), Django does NOT directly create a table.
+file start the file name project13
+
+python manage.py makemigrations
+python manage.py migrate
+
+
+admin login ke liye super user login ------------
+python manage.py createsupersuer
+
+command code
+python manage.py shell
+from blog.models import Studemt 
+Studemt=Studemt.objects.all()
+print (Studemt)
+
+[
+    What this does
+1. Import model
+Student → database table
+2. Fetch data
+Student.objects.all()
+
+👉 Gets all records from database
+
+3. Store in variable
+students → list of objects
+4. Print output
+<QuerySet [<Student: Mohit>, <Student: Rohit>, ...]>
+
+from blog.models import Student
+
+students = Student.objects.all()
+print(students)
+
+
+
+]
+
+
+[
+    Retrieving Data from Database (Django ORM)
+
+Django uses something called ORM (Object Relational Mapping)
+
+👉 Means:
+You don’t write SQL
+You use Python code to get data
+
+📦 What is QuerySet?
+
+👉 A QuerySet is like a list of database records
+
+Example:
+
+[Student1, Student2, Student3]
+🔍 1. all() → Get all records
+
+👉 Meaning:
+“Give me everything from the table”
+
+Example:
+Student.objects.all()
+
+👉 Output:
+
+<QuerySet [Mohit, Rohit, Anil]>
+🎯 2. get() → Get one record
+
+👉 Used when you want only one result
+
+Example:
+Student.objects.get(id=1)
+
+👉 Returns:
+
+<Student: Mohit>
+⚠️ Important:
+❌ If no record → error
+❌ If multiple records → error
+
+👉 So use only when sure it’s one
+
+🔎 3. filter() → Get records with condition
+
+👉 Like SQL WHERE
+
+Example:
+Student.objects.filter(city="Delhi")
+
+👉 Output:
+
+<QuerySet [Mohit, Anil]>
+
+👉 Returns multiple results (safe)
+
+🧪 4. Django Shell
+
+You run:
+
+python manage.py shell
+
+👉 Then test queries like:
+
+Student.objects.all()
+Student.objects.filter(age=21)
+🧠 Simple Comparison
+Method	Use	Result
+all()	All data	Multiple
+get()	One record	Single
+filter()	Condition	Multiple
+🔥 Real-Life Example
+
+👉 Student table:
+
+id	name	city
+1	Mohit	Delhi
+2	Rohit	Mumbai
+3	Anil	Delhi
+Query:
+Student.objects.filter(city="Delhi")
+
+👉 Result:
+
+Mohit, Anil
+⚡ Final Understanding
+all() → everything
+get() → one item
+filter() → condition-based
+]

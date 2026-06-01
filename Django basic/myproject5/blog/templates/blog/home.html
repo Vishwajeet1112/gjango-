@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Blog</title>
+</head>
+<body>
+
+<h1>Template basics</h1>
+
+<p>Name: {{ name }}</p>
+<p>Age: {{ age }}</p>
+
+<h3>Skills:</h3>
+<ul>
+    {% for skill in skills %}
+        <li>{{ skill }}</li>
+    {% empty %}
+        <li>No skills found</li>
+    {% endfor %}
+</ul>
+
+{% comment %} Object Attribute {% endcomment %}
+{% if user %}
+<p>User: {{ user.name }}, Age: {{ user.age }}</p>
+{% endif %}
+
+{% comment %} Dictionary {% endcomment %}
+{% if blog %}
+<p>Title: {{ blog.title }}</p>
+<p>Content: {{ blog.content }}</p>
+<p>Created At: {{ blog.created_at }}</p>
+{% endif %}
+
+{% comment %} Default value {% endcomment %}
+<p>Default Empty Value: {{ empty_value|default:"No value provided" }}</p>
+
+</body>
+</html>

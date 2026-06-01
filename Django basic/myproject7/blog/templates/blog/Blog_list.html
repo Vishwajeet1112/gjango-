@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>#2 Templates</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+      <h1>Blog List</h1>
+      <p>{{today}}</p>
+
+      {%comment%} if  else {%endcomment%}
+      
+      {%if blogs.0.is_featured%}
+        <h2> Featured Blog: {{blogs.0.title}}</h2>
+         {%else%}
+         <h2>No Featured Blog: {{blogs.0.title}}</h2>    
+      {% endif %}
+
+      {%if blogs.1.is_featured%}
+        <h2> Featured Blog: {{blogs.1.title}}</h2>
+         {%else%}
+         <h2>No Featured Blog: {{blogs.1.title}}</h2>    
+      {% endif %}
+      <hr>
+
+       {%comment%} for loop  {%endcomment%}
+       <ul>
+         {%for blog in blogs%}
+           <li>{{blog.content}}.{{blog.title}} - {{blog.author}}</li>
+          
+         {%endfor%} 
+         </ul>
+      <hr>
+         {%comment%}  with   {%endcomment%}
+          {%with total_blogs=blogs|length%}
+            <p>Total Blogs: {{total_blogs}}</p>
+          {%endwith%}
+    
+        <hr>
+        {%comment%}  cycle   {%endcomment%}
+        <h1>Blog List with Cycle Table</h1>
+
+        <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+        </tr>
+
+        {% for blog in blogs %}
+        <tr style="background-color: {% cycle 'lightblue' 'lightgreen' %};">
+            <td>{{ blog.title }}</td>
+            <td>{{ blog.author }}</td>
+        </tr>
+        {% endfor %}
+        </table>
+          
+        <hr>
+            {%comment%}  Firstof   {%endcomment%}
+            <h1>Blog List with Firstof </h1>
+            <p>Author:{% firstof blog.1.author "Anonymous" %}</p>
+            <p>Author: {% firstof blog.author "Anonymous" %}</p>
+
+        <hr>
+            {%comment%}  varbatim {{}}  {%endcomment%}
+            <h1>Blog List with Verbatim </h1>
+            {% verbatim %}
+            <p>This is a verbatim block. {{ blog.1.author }}</p>
+            {% endverbatim %}
+        
+         <hr>
+            {%comment%}  Autoescape   {%endcomment%}
+            <h1>Autoescape</h1>
+
+            <p>Autoescape On: {{ html_code }}</p>
+
+            {% autoescape off %}
+            <p>Autoescape Off: {{ html_code }}</p>
+            {% endautoescape %}
+
+    </body>
+</html>

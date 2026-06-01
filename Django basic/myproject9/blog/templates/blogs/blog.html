@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %} Blog Home {% endblock %}
+
+{% block content %}
+    <h1>Blog Home</h1>
+    <p>Welcome to the blog!</p>
+
+    {% regroup students by class as group_students %}
+    <ul>
+        {% for group in group_students %}
+            <li><strong>{{ group.grouper }}</strong></li>
+            <ul>
+                {% for student in group.list %}
+                    <li>{{ student.name }}, {{ student.age }}</li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </ul>
+        <hr>
+    <h2>Progress : {% widthratio 50 100 50 %} % </h2>
+
+    {% spaceless %}
+    <dev>
+        <span> This is a test </span>
+        <span> This is a test1 </span>
+    </dev>
+    
+    {% endspaceless %}
+    {% filter upper %}
+    <p> This is a test </p>
+    {% endfilter %}
+
+    {% for student in students %}
+    <p> {{student.name|lower}} is in class {{student.class|add:"3"}}  </p>
+    {% endfor %}
+
+{% endblock %}

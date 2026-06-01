@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Home {% endblock %}
+
+{% block content %}
+
+<section class="hero">
+   <section class="hero">
+    <img src="{% static 'image/IMG_0591.JPG' %}" alt="Profile Picture">
+    <div>
+        <h1>Hi, I'm Vishwajit 👋</h1>
+        <p>This is a showcase of my work and projects. Feel free to explore and learn more about me.</p>
+    </div>
+</section>
+</section>
+
+<section class="projects">
+    <h2>My Projects</h2>
+
+    <div class="project-list">
+
+        <div class="project-item">
+            <img src="{% static 'image/project1.JPG' %}" alt="Project 1">
+            <h3>Project 1</h3>
+        </div>
+
+        <div class="project-item">
+            <img src="{% static 'image/IMG_0589.JPG' %}" alt="Project 2">
+            <h3>Project 2</h3>
+        </div>
+        <div class="project-item">
+            <img src="{% static 'image/IMG_0589.JPG' %}" alt="Project 2">
+            <h3>Project 2</h3>
+        </div>
+        <div class="project-item">
+            <img src="{% static 'image/IMG_0589.JPG' %}" alt="Project 2">
+            <h3>Project 2</h3>
+        </div>
+        <div class="project-item">
+            <img src="{% static 'image/IMG_0589.JPG' %}" alt="Project 2">
+            <h3>Project 2</h3>
+        </div>
+        <div class="project-item">
+            <img src="{% static 'image/IMG_0589.JPG' %}" alt="Project 2">
+            <h3>Project 2</h3>
+        </div>
+        
+
+    </div>
+
+</section>
+
+{% endblock %}

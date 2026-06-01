@@ -1,0 +1,22 @@
+{% extends 'todo/base.html' %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="Title" value="{{ task.title|default:'' }}" class="form-control mb-2">
+
+    <textarea name="description" class="form-control mb-2">{{ task.description|default:'' }}</textarea>
+
+    <input type="file" name="uploaded_file" class="form-control mb-3">
+
+    {% if task.uploaded_file %}
+        <img src="{{ task.uploaded_file.url }}" width="150">
+    {% endif %}
+
+    <button class="btn btn-success">Save</button>
+
+</form>
+
+{% endblock %}
